@@ -1,5 +1,8 @@
-export interface Root {
-    data: Data
+import { apiClient } from "./client";
+import { API_ENDPOINTS } from "./endpoints";
+
+export interface UserProfileResponse {
+    data: UserProfileData
     activity: Activity[]
     signature_required: string
     profile_updated: string
@@ -10,7 +13,7 @@ export interface Root {
     message: string
 }
 
-export interface Data {
+export interface UserProfileData {
     id: number
     student_name: string
     registration_number: string
@@ -21,8 +24,8 @@ export interface Data {
     father_name: string
     father_initial: string
     student_contact: string
-    optional_mobile_number: number
-    whatsapp_number: number
+    optional_mobile_number: any
+    whatsapp_number: any
     student_email: string
     student_profile_image: string
     profile_image: string
@@ -38,13 +41,13 @@ export interface Data {
     total_order_amount_paid: string
     blance_remaining: string
     course_enroll: string
-    pancard_number: number
+    pancard_number: any
     adhar_number: string
     pancard_document: string
     aadhaar_document_back: string
     aadhaar_document_front: string
     signature_image: string
-    other_document: string[]
+    other_document: any[]
     exam_mode: string
     study_mode: string
     qualification: string
@@ -81,3 +84,8 @@ export interface Activity {
     created_at: string
     updated_at: string
 }
+
+export function getUserProfile(): Promise<UserProfileResponse> {
+    return apiClient.get(API_ENDPOINTS.PROFILE).then((res) => res.data);
+}
+
