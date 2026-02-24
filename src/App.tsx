@@ -2,22 +2,43 @@ import { BrowserRouter as Router, Routes, Route } from "react-router";
 import SignIn from "./pages/AuthPages/SignIn";
 import SignUp from "./pages/AuthPages/SignUp";
 import NotFound from "./pages/OtherPage/NotFound";
-import UserProfiles from "./pages/UserProfiles";
-import Videos from "./pages/UiElements/Videos";
-import Images from "./pages/UiElements/Images";
-import Alerts from "./pages/UiElements/Alerts";
-import Badges from "./pages/UiElements/Badges";
-import Avatars from "./pages/UiElements/Avatars";
-import Buttons from "./pages/UiElements/Buttons";
-import LineChart from "./pages/Charts/LineChart";
-import BarChart from "./pages/Charts/BarChart";
-import Calendar from "./pages/Calendar";
-import BasicTables from "./pages/Tables/BasicTables";
-import FormElements from "./pages/Forms/FormElements";
-import Blank from "./pages/Blank";
+import UserProfiles from "./pages/Profile/UserProfile/UserProfilesPage";
 import AppLayout from "./layout/AppLayout";
 import { ScrollToTop } from "./components/common/ScrollToTop";
 import Home from "./pages/Dashboard/Home";
+import AcknowledgementSlip from "./pages/Dashboard/AcknowledgementSlip";
+import ViewResult from "./pages/Dashboard/ViewResult";
+import ResultDetail from "./pages/Dashboard/ResultDetail";
+
+// Orders & Subscriptions
+import Orders from "./pages/OrdersSubscriptions/Orders";
+import Payments from "./pages/OrdersSubscriptions/Payments";
+import Subscriptions from "./pages/OrdersSubscriptions/Subscriptions";
+
+// E-Learning
+import LearningPage from "./pages/ELearning/LearningPage";
+import Assignments from "./pages/ELearning/Assignments";
+import VideoHistory from "./pages/ELearning/VideoHistory";
+import MyNotes from "./pages/ELearning/MyNotes";
+import CourseDetails from "./pages/ELearning/CourseDetails";
+
+// Quizzes
+import QuizList from "./pages/Quizzes/QuizList";
+import QuizResults from "./pages/Quizzes/QuizResults";
+import StartQuiz from "./pages/Quizzes/StartQuiz";
+
+// Help & Support
+import Feedback from "./pages/HelpSupport/Feedback";
+import Faqs from "./pages/HelpSupport/Faqs";
+import TicketHistory from "./pages/HelpSupport/TicketHistory";
+
+// Certificates
+import Certificates from "./pages/Certificates/Certificates";
+
+// Settings
+import AddressBook from "./pages/Settings/AddressBook";
+import ChangePassword from "./pages/Settings/ChangePassword";
+import UploadDocuments from "./pages/Settings/UploadDocuments";
 
 export default function App() {
   return (
@@ -28,29 +49,41 @@ export default function App() {
           {/* Dashboard Layout */}
           <Route element={<AppLayout />}>
             <Route index path="/" element={<Home />} />
-
-            {/* Others Page */}
             <Route path="/profile" element={<UserProfiles />} />
-            <Route path="/calendar" element={<Calendar />} />
-            <Route path="/blank" element={<Blank />} />
+            <Route path="/acknowledgement-slip" element={<AcknowledgementSlip />} />
+            <Route path="/view-results" element={<ViewResult />} />
+            <Route path="/result-detail/:id" element={<ResultDetail />} />
 
-            {/* Forms */}
-            <Route path="/form-elements" element={<FormElements />} />
+            {/* Orders & Subscriptions */}
+            <Route path="/orders" element={<Orders />} />
+            <Route path="/payments" element={<Payments />} />
+            <Route path="/subscriptions" element={<Subscriptions />} />
 
-            {/* Tables */}
-            <Route path="/basic-tables" element={<BasicTables />} />
+            {/* E-Learning */}
+            <Route path="/learning-page" element={<LearningPage />} />
+            <Route path="/assignments" element={<Assignments />} />
+            <Route path="/video-history" element={<VideoHistory />} />
+            <Route path="/my-notes" element={<MyNotes />} />
+            <Route path="/courses/:courseId" element={<CourseDetails />} />
+            <Route path="/video/:courseId" element={<CourseDetails />} />
 
-            {/* Ui Elements */}
-            <Route path="/alerts" element={<Alerts />} />
-            <Route path="/avatars" element={<Avatars />} />
-            <Route path="/badge" element={<Badges />} />
-            <Route path="/buttons" element={<Buttons />} />
-            <Route path="/images" element={<Images />} />
-            <Route path="/videos" element={<Videos />} />
+            {/* Quizzes */}
+            <Route path="/quiz" element={<QuizList />} />
+            <Route path="/quiz/:slug" element={<StartQuiz />} />
+            <Route path="/quiz-results" element={<QuizResults />} />
 
-            {/* Charts */}
-            <Route path="/line-chart" element={<LineChart />} />
-            <Route path="/bar-chart" element={<BarChart />} />
+            {/* Help & Support */}
+            <Route path="/feedback" element={<Feedback />} />
+            <Route path="/faqs" element={<Faqs />} />
+            <Route path="/tickets" element={<TicketHistory />} />
+
+            {/* Certificates */}
+            <Route path="/certificates" element={<Certificates />} />
+
+            {/* Settings */}
+            <Route path="/address-book" element={<AddressBook />} />
+            <Route path="/change-password" element={<ChangePassword />} />
+            <Route path="/upload-documents" element={<UploadDocuments />} />
           </Route>
 
           {/* Auth Layout */}

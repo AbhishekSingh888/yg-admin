@@ -1,7 +1,7 @@
-import { UserProfileData } from "../../services/users.api";
+import { ProfileData } from "../../../services/yogkulam.api";
 
 interface UserFinanceCardProps {
-    user?: UserProfileData;
+    user?: ProfileData;
 }
 
 export default function UserFinanceCard({ user }: UserFinanceCardProps) {

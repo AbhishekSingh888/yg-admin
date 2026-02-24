@@ -1,7 +1,8 @@
-import { UserProfileData } from "../../services/users.api";
+import { ProfileData } from "../../../services/yogkulam.api";
+import { DownloadIcon } from "../../../icons";
 
 interface UserDocumentCardProps {
-    user?: UserProfileData;
+    user?: ProfileData;
 }
 
 export default function UserDocumentCard({ user }: UserDocumentCardProps) {
@@ -31,9 +32,7 @@ export default function UserDocumentCard({ user }: UserDocumentCardProps) {
                             className="flex items-center gap-3 p-3 border border-gray-200 rounded-xl hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-white/3"
                         >
                             <div className="flex items-center justify-center w-10 h-10 bg-blue-100 rounded-lg dark:bg-blue-500/10">
-                                <svg className="w-6 h-6 text-blue-600 dark:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                </svg>
+                                <DownloadIcon className="w-6 h-6 text-blue-600 dark:text-blue-500" />
                             </div>
                             <span className="text-sm font-medium text-gray-800 dark:text-white/90">{doc.label}</span>
                         </a>
