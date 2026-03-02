@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import PageMeta from "../../components/common/PageMeta";
-import { apiService } from "../../services/yogkulam.api";
+import { apiService, TransactionItem } from "../../services/yogkulam.api";
 import {
     Table,
     TableBody,
@@ -9,18 +9,6 @@ import {
     TableRow,
 } from "../../components/ui/table";
 import Badge from "../../components/ui/badge/Badge";
-
-// Assuming generic transaction fields based on common payment gateways
-interface TransactionItem {
-    id: number;
-    transaction_id?: string;
-    order_id?: string;
-    amount: number | string;
-    currency?: string;
-    status: string;
-    created_at: string;
-    payment_method?: string;
-}
 
 export default function Payments() {
     const [transactions, setTransactions] = useState<TransactionItem[]>([]);
@@ -95,14 +83,14 @@ export default function Payments() {
                                     <TableRow key={tx.id} className="hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
                                         <TableCell className="py-4 px-4">
                                             <p className="font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                                                {tx.transaction_id || tx.order_id || `TXN-${tx.id}`}
+                                                {tx.transaction_id || tx.order_number}
                                             </p>
                                         </TableCell>
                                         <TableCell className="py-4 px-4 text-gray-500 text-theme-sm dark:text-gray-400">
-                                            {tx.created_at ? new Date(tx.created_at).toLocaleDateString() : 'N/A'}
+                                            {tx.payment_date ? new Date(tx.payment_date).toLocaleDateString() : 'N/A'}
                                         </TableCell>
                                         <TableCell className="py-4 px-4 font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                                            {tx.currency === 'INR' ? '₹' : (tx.currency || '₹')} {typeof tx.amount === 'number' ? tx.amount.toFixed(2) : tx.amount}
+                                            {tx.currency === 'INR' ? '₹' : (tx.currency || '₹')} {Number(tx.amount).toFixed(2)}
                                         </TableCell>
                                         <TableCell className="py-4 px-4 text-gray-500 text-theme-sm dark:text-gray-400">
                                             {tx.payment_method || "N/A"}
@@ -111,20 +99,25 @@ export default function Payments() {
                                             <Badge
                                                 size="sm"
                                                 color={
-                                                    tx.status === "Paid" || tx.status === "Success" || tx.status === "Completed"
+                                                    tx.payment_status?.toLowerCase() === "completed" || tx.payment_status?.toLowerCase() === "success"
                                                         ? "success"
-                                                        : tx.status === "Pending"
+                                                        : tx.payment_status?.toLowerCase() === "pending"
                                                             ? "warning"
                                                             : "error"
                                                 }
                                             >
-                                                {tx.status || "Unknown"}
+                                                {tx.payment_status || "Unknown"}
                                             </Badge>
                                         </TableCell>
                                         <TableCell className="py-4 px-4">
-                                            <button className="text-brand-500 hover:text-brand-600 font-medium text-sm transition-colors">
-                                                Download
-                                            </button>
+                                            <a
+                                                href={`https://yogkulam.com/invoice/${tx.order_number}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex py-1.5 px-3 text-xs font-semibold rounded-lg text-brand-600 bg-brand-50 hover:bg-brand-100 dark:text-brand-400 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 transition-colors"
+                                            >
+                                                View Invoice
+                                            </a>
                                         </TableCell>
                                     </TableRow>
                                 ))}

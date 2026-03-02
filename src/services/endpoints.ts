@@ -33,4 +33,6 @@ export const API_ENDPOINTS = {
   MY_COURSES_DETAIL: "/mycoursesdetail", // Uses /api/mycoursesdetail/{id}
   MY_COURSE_VIDEO: "/mycoursevideo", // Uses /api/mycoursevideo/{id}
   START_QUIZ: "/startquiz", // Uses /api/startquiz/{slug}
+  ORDER_DETAIL: "/order-detail", // Uses /api/order-detail/{id}
+  GET_SUBSCRIPTIONS: "/getsubscriptions",
 };

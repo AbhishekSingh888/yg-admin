@@ -12,6 +12,7 @@ import ResultDetail from "./pages/Dashboard/ResultDetail";
 
 // Orders & Subscriptions
 import Orders from "./pages/OrdersSubscriptions/Orders";
+import OrderDetail from "./pages/OrdersSubscriptions/OrderDetail";
 import Payments from "./pages/OrdersSubscriptions/Payments";
 import Subscriptions from "./pages/OrdersSubscriptions/Subscriptions";
 
@@ -56,6 +57,7 @@ export default function App() {
 
             {/* Orders & Subscriptions */}
             <Route path="/orders" element={<Orders />} />
+            <Route path="/order-detail/:id" element={<OrderDetail />} />
             <Route path="/payments" element={<Payments />} />
             <Route path="/subscriptions" element={<Subscriptions />} />
 

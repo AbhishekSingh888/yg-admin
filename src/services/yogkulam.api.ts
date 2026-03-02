@@ -255,22 +255,80 @@ export interface TicketItem {
 }
 
 export interface OrderListResponse {
-    success: boolean;
-    message: string;
-    data: OrderItem[];
+    studentdetail: Studentdetail
+    companydetail: Companydetail
+    invoice_term_heading: string
+    invoice_term: string
+    data: OrderItem[]
+    success: boolean
+    message: string
 }
+
+export interface Studentdetail {
+    name: string
+    email: string
+    contact: string
+    address: string
+    country: string
+    state: string
+    city: string
+    pincode: string
+}
+
+export interface Companydetail {
+    name: string
+    email: string
+    contact: string
+    address: string
+    country: string
+    state: string
+    city: string
+    pincode: string
+}
+
+
+export interface CourseDetail {
+    id: number
+    course_name: string
+    course_type: string
+    course_sub_type: string
+    course_image: string
+    course_total_video: any
+    course_medium: string
+    order_number: string
+    total_amount: string
+    amount_paid: string
+    amount_unpaid: number
+    fee_dues: string
+    payment_status: string
+    payment_type: string
+    total_classes: any
+    course_validity: string
+    date: string
+    status: string
+    program: string
+    category: string
+}
+
 export interface OrderItem {
-    id: number;
-    user_id: number;
-    order_id: string;
-    course_id: number | null;
-    amount: number;
-    currency: string;
-    status: string;
-    payment_method: string | null;
-    transaction_id: string | null;
-    created_at: string;
-    updated_at: string;
+    id: number
+    order_number: string
+    total_amount: string
+    amount_paid: string
+    amount_unpaid: number
+    coupoun_discount: number
+    pre_discount: number
+    course_feee: number
+    fee_dues: string
+    payment_status: string
+    purchasing_type: string
+    currency: string
+    payment_method: string
+    transaction_status: string
+    invoice_id: string
+    date: string
+    order_status: string
+    courseDetails: CourseDetail[]
 }
 
 export interface RecentCourseLiveClassResponse {
@@ -489,8 +547,88 @@ export interface StartQuizResponse {
     data: StartQuizData;
 }
 
+export interface OrderDetailAddress {
+    name: string;
+    email: string;
+    contact: string;
+    address: string;
+    country: string;
+    state: string;
+    city: string;
+    pincode: string;
+}
 
-// Fallback interfaces for other endpoints
+export interface OrderDetailTransaction {
+    transaction_id: string;
+    payment_date: string;
+    paid_amount: string;
+    receipt_id: string;
+}
+
+export interface OrderDetailDataResponse {
+    success: boolean;
+    message: string;
+    studentdetail: OrderDetailAddress;
+    companydetail: OrderDetailAddress;
+    invoice_term_heading: string;
+    invoice_term: string;
+    data: any[]; // Course items in order
+    orderdata: any;
+    transactions: OrderDetailTransaction[];
+    balance: number;
+    order_payment_status: string;
+}
+
+export interface SubscriptionItem {
+    id: number;
+    order_number: string;
+    sub_order_number: string;
+    order_date: string;
+    order_status: string;
+    subscription_name: string;
+    course_validity: string;
+    course_name: string;
+    category_name: string;
+    course_type: string;
+    subscription_status: string;
+    fee_dues: string;
+    total_amount: string;
+    course_fee: number;
+    course_discount: number;
+    amount_paid: string;
+    amount_unpaid: number;
+}
+
+export interface GetSubscriptionsResponse {
+    success: boolean;
+    message: string;
+    data: SubscriptionItem[];
+}
+
+
+export interface TransactionItem {
+    id: number;
+    order_number: string;
+    amount: string;
+    balance_remaining: number;
+    purchasing_type: string;
+    currency: string;
+    payment_date: string;
+    payment_type: string;
+    payment_method: string;
+    payment_status: string;
+    transaction_id: string;
+    receipt_id: string;
+    payment_id: string | null;
+    course_name: string;
+}
+
+export interface GetTransactionResponse {
+    success: boolean;
+    message: string;
+    data: TransactionItem[];
+}
+
 export interface GenericApiResponse<T> {
     success: boolean;
     message?: string;
@@ -569,7 +707,7 @@ export const apiService = {
         return apiClient.get(url).then(res => res.data);
     },
 
-    getTransaction: (): Promise<GenericApiResponse<any[]>> =>
+    getTransaction: (): Promise<GetTransactionResponse> =>
         apiClient.get(API_ENDPOINTS.TRANSACTION).then(res => res.data),
 
     getSubjectTicket: (): Promise<GenericApiResponse<any[]>> =>
@@ -604,4 +742,10 @@ export const apiService = {
 
     startQuiz: (slug: string): Promise<StartQuizResponse> =>
         apiClient.get(`${API_ENDPOINTS.START_QUIZ}/${slug}`).then(res => res.data),
+
+    getOrderDetail: (id: string | number): Promise<OrderDetailDataResponse> =>
+        apiClient.get(`${API_ENDPOINTS.ORDER_DETAIL}/${id}`).then(res => res.data),
+
+    getSubscriptions: (): Promise<GetSubscriptionsResponse> =>
+        apiClient.get(API_ENDPOINTS.GET_SUBSCRIPTIONS).then(res => res.data),
 };

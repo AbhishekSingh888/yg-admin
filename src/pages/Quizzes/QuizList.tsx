@@ -25,8 +25,6 @@ export default function QuizList() {
     useEffect(() => {
         const fetchQuizzes = async () => {
             try {
-                // Assuming generic API call for quizzes since one wasn't explicitly defined in apiService review
-                // If getQuiz doesn't exist, we fallback mock or adjust later
                 const res = await (apiService as any).getQuiz ? await (apiService as any).getQuiz() : { success: true, data: [] };
                 if (res.success) {
                     setQuizzes(res.data);

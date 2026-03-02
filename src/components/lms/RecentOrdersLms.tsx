@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { apiService, OrderItem } from "../../services/yogkulam.api";
 import {
     Table,
@@ -65,6 +66,9 @@ export default function RecentOrdersLms() {
                                 <TableCell isHeader className="py-3 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400">
                                     Status
                                 </TableCell>
+                                <TableCell isHeader className="py-3 font-medium text-gray-500 text-end text-theme-xs dark:text-gray-400">
+                                    Action
+                                </TableCell>
                             </TableRow>
                         </TableHeader>
 
@@ -73,28 +77,36 @@ export default function RecentOrdersLms() {
                                 <TableRow key={order.id}>
                                     <TableCell className="py-3">
                                         <p className="font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                                            {order.order_id}
+                                            {order.order_number}
                                         </p>
                                     </TableCell>
                                     <TableCell className="py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-                                        {new Date(order.created_at).toLocaleDateString()}
+                                        {new Date(order.date).toLocaleDateString()}
                                     </TableCell>
                                     <TableCell className="py-3 text-gray-500 text-theme-sm dark:text-gray-400">
-                                        {order.currency === 'INR' ? '₹' : order.currency} {order.amount.toFixed(2)}
+                                        {order.currency === 'INR' ? '₹' : order.currency} {Number(order.total_amount).toFixed(2)}
                                     </TableCell>
                                     <TableCell className="py-3 text-gray-500 text-theme-sm dark:text-gray-400">
                                         <Badge
                                             size="sm"
                                             color={
-                                                order.status === "Paid" || order.status === "Success"
+                                                order.payment_status === "Paid" || order.payment_status === "Success"
                                                     ? "success"
-                                                    : order.status === "Pending"
+                                                    : order.payment_status === "Pending"
                                                         ? "warning"
                                                         : "error"
                                             }
                                         >
-                                            {order.status}
+                                            {order.payment_status}
                                         </Badge>
+                                    </TableCell>
+                                    <TableCell className="py-3 text-end">
+                                        <Link
+                                            to={`/order-detail/${order.order_number}`}
+                                            className="inline-flex py-1.5 px-3 text-xs font-semibold rounded-lg text-brand-600 bg-brand-50 hover:bg-brand-100 dark:text-brand-400 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 transition-colors"
+                                        >
+                                            View
+                                        </Link>
                                     </TableCell>
                                 </TableRow>
                             ))}

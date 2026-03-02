@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import PageMeta from "../../components/common/PageMeta";
 import { apiService, OrderItem } from "../../services/yogkulam.api";
 import {
@@ -72,6 +73,9 @@ export default function Orders() {
                                     <TableCell isHeader className="py-3 px-4 font-medium text-gray-500 text-start text-theme-xs dark:text-gray-400">
                                         Status
                                     </TableCell>
+                                    <TableCell isHeader className="py-3 px-4 font-medium text-gray-500 text-end text-theme-xs dark:text-gray-400">
+                                        Action
+                                    </TableCell>
                                 </TableRow>
                             </TableHeader>
 
@@ -80,18 +84,18 @@ export default function Orders() {
                                     <TableRow key={order.id} className="hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
                                         <TableCell className="py-4 px-4">
                                             <p className="font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                                                {order.order_id}
+                                                {order.order_number}
                                             </p>
                                         </TableCell>
                                         <TableCell className="py-4 px-4 text-gray-500 text-theme-sm dark:text-gray-400">
-                                            {new Date(order.created_at).toLocaleDateString(undefined, {
+                                            {new Date(order.date).toLocaleDateString(undefined, {
                                                 year: 'numeric',
                                                 month: 'short',
                                                 day: 'numeric'
                                             })}
                                         </TableCell>
                                         <TableCell className="py-4 px-4 font-medium text-gray-800 text-theme-sm dark:text-white/90">
-                                            {order.currency === 'INR' ? '₹' : order.currency} {order.amount.toFixed(2)}
+                                            {order.currency === 'INR' ? '₹' : order.currency} {Number(order.total_amount).toFixed(2)}
                                         </TableCell>
                                         <TableCell className="py-4 px-4 text-gray-500 text-theme-sm dark:text-gray-400">
                                             {order.payment_method || "N/A"}
@@ -100,15 +104,23 @@ export default function Orders() {
                                             <Badge
                                                 size="sm"
                                                 color={
-                                                    order.status === "Paid" || order.status === "Success"
+                                                    order.payment_status === "Paid" || order.payment_status === "Success"
                                                         ? "success"
-                                                        : order.status === "Pending"
+                                                        : order.payment_status === "Pending"
                                                             ? "warning"
                                                             : "error"
                                                 }
                                             >
-                                                {order.status}
+                                                {order.payment_status}
                                             </Badge>
+                                        </TableCell>
+                                        <TableCell className="py-4 px-4 text-end">
+                                            <Link
+                                                to={`/order-detail/${order.order_number}`}
+                                                className="inline-flex py-1.5 px-3 text-xs font-semibold rounded-lg text-brand-600 bg-brand-50 hover:bg-brand-100 dark:text-brand-400 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 transition-colors"
+                                            >
+                                                View Receipt
+                                            </Link>
                                         </TableCell>
                                     </TableRow>
                                 ))}
