@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import PageMeta from "../../components/common/PageMeta";
 import { apiService, MyCourseItem } from "../../services/yogkulam.api";
-import { Link } from "react-router";
 import CourseCard from "../../components/lms/CourseCard";
 
 export default function LearningPage() {

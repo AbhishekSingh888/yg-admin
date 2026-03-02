@@ -35,4 +35,6 @@ export const API_ENDPOINTS = {
   START_QUIZ: "/startquiz", // Uses /api/startquiz/{slug}
   ORDER_DETAIL: "/order-detail", // Uses /api/order-detail/{id}
   GET_SUBSCRIPTIONS: "/getsubscriptions",
+  // TODO: Wire this endpoint once the API supports profile updates
+  PROFILE_UPDATE: "/updateprofile",
 };

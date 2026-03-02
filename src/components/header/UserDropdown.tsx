@@ -1,26 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { DropdownItem } from "../ui/dropdown/DropdownItem";
 import { Dropdown } from "../ui/dropdown/Dropdown";
 import { Link } from "react-router";
-import { apiService, ProfileData } from "../../services/yogkulam.api";
+import { useUser } from "../../context/UserContext";
 
 export default function UserDropdown() {
   const [isOpen, setIsOpen] = useState(false);
-  const [profile, setProfile] = useState<ProfileData | null>(null);
-
-  useEffect(() => {
-    const fetchProfile = async () => {
-      try {
-        const res = await apiService.getProfile();
-        if (res.success) {
-          setProfile(res.data);
-        }
-      } catch (err) {
-        console.error("Failed to fetch profile for user dropdown", err);
-      }
-    };
-    fetchProfile();
-  }, []);
+  const { profile } = useUser();
 
   function toggleDropdown() {
     setIsOpen(!isOpen);

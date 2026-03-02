@@ -1,14 +1,23 @@
-export default function OneIsToOne() {
+interface OneIsToOneProps {
+  src?: string;
+  title?: string;
+}
+
+export default function OneIsToOne({
+  src = "",
+  title = "Video",
+}: OneIsToOneProps) {
+  if (!src) return null;
   return (
     <div className="overflow-hidden rounded-lg aspect-square">
       <iframe
-        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-        title="YouTube video"
+        src={src}
+        title={title}
         frameBorder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
         className="w-full h-full"
-      ></iframe>
+      />
     </div>
   );
 }
