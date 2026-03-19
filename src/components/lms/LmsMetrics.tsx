@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { apiService, ProfileData } from "../../services/yogkulam.api";
-import { BoxIconLine, GroupIcon, DollarLineIcon } from "../../icons";
 
 export default function LmsMetrics() {
     const [profile, setProfile] = useState<ProfileData | null>(null);
@@ -35,50 +34,64 @@ export default function LmsMetrics() {
 
     return (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
-            {/* Metric 1: Total Courses Enrolled */}
             <MetricCard
                 title="Enrolled Courses"
                 value={profile?.course_enroll || "0"}
-                icon={<GroupIcon className="text-gray-800 size-6 dark:text-white/90" />}
+                icon='/images/icons/social.png'
             />
-            {/* Metric 2: Active Courses */}
             <MetricCard
                 title="Active Courses"
                 value={profile?.total_active_course?.toString() || "0"}
-                icon={<BoxIconLine className="text-gray-800 size-6 dark:text-white/90" />}
+                icon={'/images/icons/course-active.png'}
             />
-            {/* Metric 3: Total Orders Amount Paid */}
             <MetricCard
                 title="Amount Paid"
                 value={`₹${profile?.total_order_amount_paid || "0"}`}
-                icon={<DollarLineIcon className="text-gray-800 size-6 dark:text-white/90" />}
+                icon={'/images/lms/welcome/premium.png'}
             />
-            {/* Metric 4: Balance Remaining */}
             <MetricCard
                 title="Balance Remaining"
                 value={`₹${profile?.blance_remaining || "0"}`}
-                icon={<DollarLineIcon className="text-gray-800 size-6 dark:text-white/90" />}
+                icon={'/images/lms/welcome/elite.png'}
             />
         </div>
     );
 }
 
-function MetricCard({ title, value, icon }: { title: string; value: string | number; icon: React.ReactNode }) {
+function MetricCard({
+    title,
+    value,
+    icon,
+}: {
+    title: string;
+    value: string | number;
+    icon: string;
+}) {
     return (
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03] md:p-6">
-            <div className="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-xl dark:bg-gray-800">
-                {icon}
-            </div>
-            <div className="flex items-end justify-between mt-5">
-                <div>
-                    <span className="text-sm text-gray-500 dark:text-gray-400">
-                        {title}
-                    </span>
-                    <h4 className="mt-2 font-bold text-gray-800 text-title-sm dark:text-white/90">
-                        {value}
-                    </h4>
+        <div className="group rounded-xl border border-gray-200 bg-white px-4 py-3 
+                    dark:border-gray-800 dark:bg-white/3
+                    transition-all duration-300 
+                    hover:shadow-md hover:-translate-y-0.5">
+            <div className="flex items-center justify-between">
+                <div className="flex items-center justify-center w-10 h-10 
+                        rounded-lg bg-gray-100 dark:bg-gray-800
+                        transition-all duration-300 
+                        group-hover:scale-105">
+                    <img
+                        src={icon}
+                        alt={title}
+                        className="w-5 h-5 object-contain opacity-80 group-hover:opacity-100 transition"
+                    />
                 </div>
+
+                <span className="text-xs font-medium text-gray-400 dark:text-gray-500">
+                    {title}
+                </span>
             </div>
+
+            <h4 className="mt-3 text-xl font-bold text-gray-800 dark:text-white/90 tracking-tight">
+                {value}
+            </h4>
         </div>
     );
 }

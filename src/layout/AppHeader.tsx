@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { useSidebar } from "../context/SidebarContext";
 import { ThemeToggleButton } from "../components/common/ThemeToggleButton";
 import UserDropdown from "../components/header/UserDropdown";
+import SubscriptionTierBadge from "../components/ui/SubscriptionTierBadge";
 import { TableIcon, FileIcon } from "../icons";
 
 const AppHeader: React.FC = () => {
@@ -175,6 +176,8 @@ const AppHeader: React.FC = () => {
             </Link>
 
             <div className="w-px h-6 bg-gray-200 dark:bg-gray-800 mx-1 hidden sm:block"></div>
+
+            <SubscriptionTierBadge size="sm" className="hidden sm:inline-flex" />
 
             <ThemeToggleButton />
           </div>
