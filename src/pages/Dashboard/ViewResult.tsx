@@ -62,7 +62,7 @@ export default function ViewResults() {
                 </div>
 
                 {/* Statistics Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
                     <StatCard
                         title="Results Issued"
                         value={results.length.toString()}
@@ -103,7 +103,7 @@ export default function ViewResults() {
                     </div>
 
                     {isLoading ? (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                             {[1, 2, 3].map(i => (
                                 <div key={i} className="h-64 rounded-[32px] bg-gray-100 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800 animate-pulse"></div>
                             ))}
@@ -117,7 +117,7 @@ export default function ViewResults() {
                             <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto">You haven't been issued any exam results yet. Complete your ongoing courses to see your performance here.</p>
                         </div>
                     ) : (
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                             {results.map((item, idx) => (
                                 <ResultCard key={item.id} item={item} index={idx} />
                             ))}

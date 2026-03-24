@@ -103,10 +103,10 @@ export default function CourseDetails() {
             <PageMeta title={activeVideo?.title || "Course Details"} description="Learn from our premium course platform" />
 
             {/* Main Layout Container */}
-            <div className="flex flex-col lg:flex-row gap-6 max-w-7xl mx-auto pb-10">
+            <div className="flex flex-col xl:flex-row gap-6 max-w-7xl mx-auto pb-10">
 
                 {/* Left Area - Video Player and Content */}
-                <div className="w-full lg:w-2/3 flex flex-col gap-6">
+                <div className="w-full xl:w-2/3 flex flex-col gap-6">
 
                     {/* Video Player Section */}
                     <div className="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-xl ring-1 ring-gray-200 dark:ring-gray-800">
@@ -194,8 +194,8 @@ export default function CourseDetails() {
                 </div>
 
                 {/* Right Area - Course Curriculum / Syllabus */}
-                <div className="w-full lg:w-1/3 flex flex-col">
-                    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm sticky top-24 overflow-hidden flex flex-col h-[80vh]">
+                <div className="w-full xl:w-1/3 flex flex-col">
+                    <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm xl:sticky xl:top-24 overflow-hidden flex flex-col xl:h-[80vh]">
                         <div className="p-5 border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20">
                             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1">Course Content</h2>
                             <div className="flex items-center justify-between text-xs font-medium text-gray-500">
