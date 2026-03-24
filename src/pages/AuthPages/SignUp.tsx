@@ -6,8 +6,8 @@ export default function SignUp() {
   return (
     <>
       <PageMeta
-        title="React.js SignUp Dashboard | Yogkulam - Next.js Admin Dashboard Template"
-        description="This is React.js SignUp Tables Dashboard page for Yogkulam - React.js Tailwind CSS Admin Dashboard Template"
+        title="Yogkulam - Sign Up"
+        description="Yogkulam"
       />
       <AuthLayout>
         <SignUpForm />

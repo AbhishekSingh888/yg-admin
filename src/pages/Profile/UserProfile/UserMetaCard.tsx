@@ -50,9 +50,7 @@ export default function UserMetaCard({ user }: UserMetaCardProps) {
   };
 
   const handleSave = () => {
-    // TODO: Call PROFILE_UPDATE endpoint once API is available
     // apiService.updateProfile(form).then(() => refetchProfile());
-    console.log("Profile update pending API implementation:", form);
     closeModal();
   };
 

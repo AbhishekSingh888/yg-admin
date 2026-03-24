@@ -6,8 +6,8 @@ export default function SignIn() {
   return (
     <>
       <PageMeta
-        title="React.js SignIn Dashboard | Yogkulam - Next.js Admin Dashboard Template"
-        description="This is React.js SignIn Tables Dashboard page for Yogkulam - React.js Tailwind CSS Admin Dashboard Template"
+        title="Yogkulam - Sign In"
+        description="Yogkulam - Sign In"
       />
       <AuthLayout>
         <SignInForm />
