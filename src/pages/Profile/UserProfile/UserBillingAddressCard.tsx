@@ -8,12 +8,54 @@ import Select from "../../../components/form/Select";
 import { apiService, BillingAddress } from "../../../services/yogkulam.api";
 import { PencilIcon, PlusIcon } from "../../../icons";
 
+// ─── API response shape (actual shape returned by the server) ───────────────
+interface BillingAddressApiItem {
+    id: number;
+    country: string;
+    full_name: string;
+    mobile: string;
+    email: string;
+    pin_code: string;
+    address: string;
+    area: string;
+    landmark: string;
+    city: string;
+    state: string;
+    created_at?: string;
+    updated_at?: string;
+    // nested relation objects (actual field names from the API)
+    countries?: { id: number; name: string };
+    states?: { state_id: number; name: string };
+    citys?: { id: number; name: string };
+}
+
+// Map the raw API item → our BillingAddress interface
+function mapApiBillingAddress(item: BillingAddressApiItem): BillingAddress {
+    return {
+        id: item.id,
+        country: item.country,
+        full_name: item.full_name,
+        mobile: item.mobile,
+        email: item.email,
+        pin_code: item.pin_code,
+        address: item.address,
+        area: item.area,
+        landmark: item.landmark,
+        city: item.city,
+        state: item.state,
+        // resolve display names from nested objects
+        country_name: item.countries?.name ?? "",
+        state_name: item.states?.name ?? "",
+        city_name: item.citys?.name ?? "",
+    };
+}
+
 export default function UserBillingAddressCard() {
     const { isOpen, openModal, closeModal } = useModal();
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(true);
     const [billingAddress, setBillingAddress] = useState<BillingAddress | null>(null);
-    const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
+    const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
     const [countries, setCountries] = useState<any[]>([]);
     const [states, setStates] = useState<any[]>([]);
@@ -35,23 +77,28 @@ export default function UserBillingAddressCard() {
 
     const [errors, setErrors] = useState<Record<string, string[]>>({});
 
+    // ── fetch helpers ────────────────────────────────────────────────────────
+
     const fetchBillingAddress = async () => {
         try {
             const response = await apiService.getBillingAddress();
             if (response.success && response.data) {
-                setBillingAddress(response.data);
-                // Ensure id is a string for the form if it's null/empty
-                setFormData({
-                    ...response.data,
-                    id: response.data.id || ""
-                });
+                // API returns an array — take the first element
+                const raw: BillingAddressApiItem = Array.isArray(response.data)
+                    ? response.data[0]
+                    : response.data;
 
-                if (response.data.country) {
-                    fetchStates(response.data.country);
+                if (!raw) {
+                    setBillingAddress(null);
+                    return;
                 }
-                if (response.data.state) {
-                    fetchCities(response.data.state);
-                }
+
+                const mapped = mapApiBillingAddress(raw);
+                setBillingAddress(mapped);
+                setFormData(mapped);
+
+                if (mapped.country) fetchStates(mapped.country);
+                if (mapped.state) fetchCities(mapped.state);
             }
         } catch (error) {
             console.error("Failed to fetch billing address:", error);
@@ -63,9 +110,7 @@ export default function UserBillingAddressCard() {
     const fetchCountries = async () => {
         try {
             const response = await apiService.getCountries();
-            if (response.success) {
-                setCountries(response.data);
-            }
+            if (response.success) setCountries(response.data);
         } catch (error) {
             console.error("Failed to fetch countries:", error);
         }
@@ -74,9 +119,7 @@ export default function UserBillingAddressCard() {
     const fetchStates = async (countryId: string | number) => {
         try {
             const response = await apiService.getStatesByCountryId(countryId);
-            if (response.success) {
-                setStates(response.data);
-            }
+            if (response.success) setStates(response.data);
         } catch (error) {
             console.error("Failed to fetch states:", error);
         }
@@ -85,9 +128,7 @@ export default function UserBillingAddressCard() {
     const fetchCities = async (stateId: string | number) => {
         try {
             const response = await apiService.getCitiesByStateId(stateId);
-            if (response.success) {
-                setCities(response.data);
-            }
+            if (response.success) setCities(response.data);
         } catch (error) {
             console.error("Failed to fetch cities:", error);
         }
@@ -98,10 +139,11 @@ export default function UserBillingAddressCard() {
         fetchCountries();
     }, []);
 
+    // ── form handlers ────────────────────────────────────────────────────────
+
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
-        // Clear error for this field when user types
         if (errors[name]) {
             const newErrors = { ...errors };
             delete newErrors[name];
@@ -134,7 +176,7 @@ export default function UserBillingAddressCard() {
         try {
             const response = await apiService.addUpdateBillingAddress(formData);
             if (response.success) {
-                setMessage({ type: 'success', text: response.message || "Billing address updated successfully" });
+                setMessage({ type: "success", text: response.message || "Billing address updated successfully" });
                 fetchBillingAddress();
                 setTimeout(() => {
                     closeModal();
@@ -142,20 +184,20 @@ export default function UserBillingAddressCard() {
                 }, 2000);
             } else if (response.errors) {
                 setErrors(response.errors);
-                setMessage({ type: 'error', text: "Please fix the errors in the form" });
+                setMessage({ type: "error", text: "Please fix the errors in the form" });
             } else {
-                setMessage({ type: 'error', text: response.message || "Failed to update billing address" });
+                setMessage({ type: "error", text: response.message || "Failed to update billing address" });
             }
         } catch (error: any) {
             console.error("Error saving billing address:", error);
-            if (error.response?.data?.errors) {
-                setErrors(error.response.data.errors);
-            }
-            setMessage({ type: 'error', text: "An error occurred while saving" });
+            if (error.response?.data?.errors) setErrors(error.response.data.errors);
+            setMessage({ type: "error", text: "An error occurred while saving" });
         } finally {
             setLoading(false);
         }
     };
+
+    // ── loading skeleton ─────────────────────────────────────────────────────
 
     if (fetching) {
         return (
@@ -168,6 +210,8 @@ export default function UserBillingAddressCard() {
             </div>
         );
     }
+
+    // ── render ───────────────────────────────────────────────────────────────
 
     return (
         <>
@@ -194,7 +238,8 @@ export default function UserBillingAddressCard() {
                                         Contact Details
                                     </p>
                                     <p className="text-sm font-medium text-gray-800 dark:text-white/90">
-                                        {billingAddress.mobile} <br />
+                                        {billingAddress.mobile}
+                                        <br />
                                         {billingAddress.email}
                                     </p>
                                 </div>
@@ -205,9 +250,13 @@ export default function UserBillingAddressCard() {
                                     </p>
                                     <p className="text-sm font-medium text-gray-800 dark:text-white/90">
                                         {billingAddress.address}, {billingAddress.area}
-                                        {billingAddress.landmark && `, ${billingAddress.landmark}`}
+                                        {billingAddress.landmark && `, near ${billingAddress.landmark}`}
                                         <br />
-                                        {billingAddress.city_name}, {billingAddress.state_name}, {billingAddress.country_name} - {billingAddress.pin_code}
+                                        {/* Use resolved display names (city_name etc.) with ID fallback */}
+                                        {billingAddress.city_name || billingAddress.city},{" "}
+                                        {billingAddress.state_name || billingAddress.state},{" "}
+                                        {billingAddress.country_name || billingAddress.country} -{" "}
+                                        {billingAddress.pin_code}
                                     </p>
                                 </div>
                             </div>
@@ -223,7 +272,13 @@ export default function UserBillingAddressCard() {
                         variant="outline"
                         onClick={openModal}
                         className="w-full lg:w-auto"
-                        startIcon={billingAddress ? <PencilIcon className="size-5" /> : <PlusIcon className="size-5" />}
+                        startIcon={
+                            billingAddress ? (
+                                <PencilIcon className="size-5" />
+                            ) : (
+                                <PlusIcon className="size-5" />
+                            )
+                        }
                     >
                         {billingAddress ? "Edit" : "Add Address"}
                     </Button>
@@ -243,7 +298,13 @@ export default function UserBillingAddressCard() {
                     <form onSubmit={handleSave} className="flex flex-col">
                         <div className="px-2 max-h-[450px] overflow-y-auto custom-scrollbar">
                             {message && (
-                                <div className={`p-3 mb-4 text-sm rounded-lg ${message.type === 'success' ? 'bg-success-50 text-success-700' : 'bg-error-50 text-error-700'}`}>
+                                <div
+                                    className={`p-3 mb-4 text-sm rounded-lg ${
+                                        message.type === "success"
+                                            ? "bg-success-50 text-success-700"
+                                            : "bg-error-50 text-error-700"
+                                    }`}
+                                >
                                     {message.text}
                                 </div>
                             )}
@@ -329,34 +390,49 @@ export default function UserBillingAddressCard() {
                                 <div>
                                     <Label>Country</Label>
                                     <Select
-                                        options={countries.map(c => ({ value: c.id.toString(), label: c.name }))}
+                                        options={countries.map((c) => ({
+                                            value: c.id.toString(),
+                                            label: c.name,
+                                        }))}
                                         onChange={handleCountryChange}
                                         defaultValue={formData.country?.toString()}
                                         placeholder="Select Country"
                                     />
-                                    {errors.country && <p className="mt-1.5 text-xs text-error-500">{errors.country[0]}</p>}
+                                    {errors.country && (
+                                        <p className="mt-1.5 text-xs text-error-500">{errors.country[0]}</p>
+                                    )}
                                 </div>
 
                                 <div>
                                     <Label>State</Label>
                                     <Select
-                                        options={states.map(s => ({ value: s.id.toString(), label: s.name }))}
+                                        options={states.map((s) => ({
+                                            value: s.id.toString(),
+                                            label: s.name,
+                                        }))}
                                         onChange={handleStateChange}
                                         defaultValue={formData.state?.toString()}
                                         placeholder="Select State"
                                     />
-                                    {errors.state && <p className="mt-1.5 text-xs text-error-500">{errors.state[0]}</p>}
+                                    {errors.state && (
+                                        <p className="mt-1.5 text-xs text-error-500">{errors.state[0]}</p>
+                                    )}
                                 </div>
 
                                 <div>
                                     <Label>City</Label>
                                     <Select
-                                        options={cities.map(c => ({ value: c.id.toString(), label: c.name }))}
+                                        options={cities.map((c) => ({
+                                            value: c.id.toString(),
+                                            label: c.name,
+                                        }))}
                                         onChange={handleCityChange}
                                         defaultValue={formData.city?.toString()}
                                         placeholder="Select City"
                                     />
-                                    {errors.city && <p className="mt-1.5 text-xs text-error-500">{errors.city[0]}</p>}
+                                    {errors.city && (
+                                        <p className="mt-1.5 text-xs text-error-500">{errors.city[0]}</p>
+                                    )}
                                 </div>
 
                                 <div>

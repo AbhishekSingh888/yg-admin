@@ -28,7 +28,7 @@ export default function AddressBook() {
                     </div>
 
                     <p className="text-sm text-center py-10 text-gray-500 dark:text-gray-400">
-                        Shipping address capability coming soon. Please use Billing Address for enrollment details.
+                        Please use Billing Address for enrollment details.
                     </p>
                 </div>
             </div>
